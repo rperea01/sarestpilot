@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17232f">
+  <meta name="description" content="RestPilot integra ERP, POS y CRM para administrar restaurantes: ventas, inventarios, cocina, delivery, facturación e inteligencia artificial.">
+  <meta property="og:title" content="RestPilot | Operación inteligente para restaurantes">
+  <meta property="og:description" content="Controla la operación de tu restaurante desde una sola plataforma.">
+  <meta property="og:type" content="website">
+  <title>RestPilot | Operación inteligente para restaurantes</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #17232f;
+      --navy-deep: #0d1721;
+      --navy-soft: #243443;
+      --orange: #ef6500;
+      --orange-bright: #ff790f;
+      --orange-pale: #fff0e5;
+      --white: #ffffff;
+      --paper: #f5f7f9;
+      --ink: #17232f;
+      --muted: #647383;
+      --line: #e3e8ed;
+      --shadow: 0 18px 48px rgba(16, 31, 45, .10);
+      --radius: 20px;
+      --container: 1160px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      font-family: "Sora", sans-serif;
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(90%, var(--container)); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      color: var(--orange); font-size: .76rem; font-weight: 800;
+      letter-spacing: .13em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 24px; height: 2px; background: currentColor; }
+    .section { padding: 104px 0; }
+    .section-light { background: var(--paper); }
+    .section-dark { background: var(--navy-deep); color: var(--white); }
+    .section-heading { max-width: 720px; margin-bottom: 48px; }
+    .section-heading.center { text-align: center; margin-inline: auto; }
+    .section-heading.center .eyebrow { justify-content: center; }
+    h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -.045em; }
+    h1 { font-size: clamp(2.55rem, 5.5vw, 4.8rem); font-weight: 800; }
+    h2 { font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 700; margin-top: 13px; }
+    h3 { font-size: 1.2rem; font-weight: 700; }
+    .lead { color: var(--muted); font-size: clamp(1rem, 1.6vw, 1.15rem); line-height: 1.8; }
+    .section-dark .lead { color: #b8c4ce; }
+    .accent { color: var(--orange); }
+    .btn {
+      display: inline-flex; justify-content: center; align-items: center; gap: 10px;
+      min-height: 50px; padding: 13px 22px; border-radius: 9px;
+      font-size: .9rem; font-weight: 700; border: 1px solid transparent;
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+      cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--orange); color: white; box-shadow: 0 10px 24px rgba(239,101,0,.22); }
+    .btn-primary:hover { background: var(--orange-bright); }
+    .btn-outline { color: white; border-color: rgba(255,255,255,.35); background: transparent; }
+    .btn-outline:hover { background: rgba(255,255,255,.08); }
+    .btn-dark { background: var(--navy); color: white; }
+    .btn-dark:hover { background: var(--navy-soft); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+
+    /* Navegación */
+    .site-header {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(13,23,33,.94); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; color: white; font-size: 1.35rem; font-weight: 800; letter-spacing: -.06em; }
+    .brand img { width: 43px; height: 43px; object-fit: contain; }
+    .brand span span { color: var(--orange); }
+    .nav-links { display: flex; align-items: center; gap: 26px; color: #d1d9df; font-size: .82rem; font-weight: 600; }
+    .nav-links a { transition: color .2s ease; }
+    .nav-links a:hover { color: var(--orange-bright); }
+    .nav-cta { min-height: 42px; padding: 10px 16px; font-size: .8rem; }
+    .menu-toggle {
+      display: none; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.2);
+      border-radius: 9px; background: transparent; color: white; font-size: 1.35rem; cursor: pointer;
+    }
+
+    /* Portada */
+    .hero {
+      position: relative; overflow: hidden; color: white;
+      background:
+        radial-gradient(circle at 82% 24%, rgba(239,101,0,.17), transparent 29%),
+        linear-gradient(125deg, #0d1721 0%, #17232f 62%, #1c2b38 100%);
+      padding: 92px 0 86px;
+    }
+    .hero::after {
+      content: ""; position: absolute; width: 520px; height: 520px; border: 1px solid rgba(255,255,255,.07);
+      border-radius: 50%; right: -210px; bottom: -330px; box-shadow: 0 0 0 55px rgba(255,255,255,.018), 0 0 0 110px rgba(255,255,255,.014);
+    }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 54px; }
+    .hero .eyebrow { color: #ff9149; }
+    .hero h1 { margin: 20px 0 22px; max-width: 700px; }
+    .hero-copy { color: #c5d0d9; max-width: 620px; font-size: 1.05rem; line-height: 1.85; }
+    .hero-note { margin-top: 25px; color: #9eacb8; font-size: .78rem; }
+    .hero-visual { position: relative; }
+    .hero-visual img { width: 100%; max-height: 510px; object-fit: contain; filter: drop-shadow(0 25px 35px rgba(0,0,0,.28)); }
+    .hero-chip {
+      position: absolute; left: -15px; bottom: 32px; padding: 13px 17px;
+      background: rgba(255,255,255,.96); color: var(--navy); border-radius: 12px;
+      box-shadow: var(--shadow); font-size: .78rem; font-weight: 700;
+    }
+    .hero-chip strong { color: var(--orange); display: block; font-size: 1rem; }
+
+    /* Franja de capacidades */
+    .proof-strip { background: white; border-bottom: 1px solid var(--line); }
+    .proof-grid { display: grid; grid-template-columns: repeat(4,1fr); padding: 24px 0; gap: 18px; }
+    .proof-item { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--navy); font-size: .83rem; font-weight: 700; }
+    .proof-item b { color: var(--orange); font-size: 1.2rem; }
+
+    /* Ecosistema */
+    .ecosystem-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 17px; }
+    .feature-card {
+      background: white; border: 1px solid var(--line); border-radius: 16px; padding: 25px 22px;
+      min-height: 205px; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .feature-card:hover { transform: translateY(-5px); border-color: rgba(239,101,0,.45); box-shadow: var(--shadow); }
+    .feature-icon {
+      display: grid; place-items: center; width: 48px; height: 48px; border-radius: 13px;
+      background: var(--orange-pale); color: var(--orange); font-size: 1.35rem; margin-bottom: 20px;
+    }
+    .feature-card p { color: var(--muted); font-size: .84rem; line-height: 1.7; margin-top: 10px; }
+
+    /* Producto / galería */
+    .product-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 58px; align-items: center; }
+    .product-copy ul { list-style: none; display: grid; gap: 14px; margin-top: 25px; }
+    .product-copy li { display: flex; gap: 12px; color: #d0d9e0; font-size: .9rem; }
+    .product-copy li::before { content: "✓"; color: var(--orange); font-weight: 800; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 15px; }
+    .gallery-item {
+      position: relative; overflow: hidden; border-radius: 15px; background: #263542;
+      border: 1px solid rgba(255,255,255,.12); cursor: zoom-in; min-height: 150px;
+    }
+    .gallery-item:first-child { grid-column: span 2; }
+    .gallery-item img { width: 100%; height: 100%; min-height: 150px; object-fit: cover; transition: transform .45s ease; }
+    .gallery-item:first-child img { max-height: 280px; object-fit: contain; background: #fff; }
+    .gallery-item:hover img { transform: scale(1.035); }
+    .gallery-hint { color: #8f9eaa; font-size: .75rem; margin-top: 13px; }
+
+    /* IA */
+    .ai-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 55px; align-items: center; }
+    .ai-image { border-radius: 20px; overflow: hidden; background: white; box-shadow: 0 25px 60px rgba(0,0,0,.22); }
+    .ai-image img { width: 100%; }
+    .ai-points { display: grid; gap: 17px; margin-top: 28px; }
+    .ai-point { display: flex; gap: 14px; align-items: flex-start; }
+    .ai-point .feature-icon { flex: 0 0 45px; width: 45px; height: 45px; margin: 0; }
+    .ai-point p { color: #b8c4ce; font-size: .84rem; margin-top: 5px; }
+
+    /* Movilidad */
+    .mobility-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 60px; }
+    .mobility-image img { width: 100%; max-height: 440px; object-fit: contain; }
+    .device-list { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 28px; }
+    .device { padding: 17px 10px; text-align: center; border: 1px solid var(--line); border-radius: 13px; background: white; }
+    .device b { display: block; color: var(--orange); font-size: 1.35rem; }
+    .device span { color: var(--muted); font-size: .75rem; font-weight: 600; }
+
+    /* Integraciones */
+    .integration-panel { background: var(--navy); color: white; border-radius: 22px; padding: 42px; display: grid; grid-template-columns: .85fr 1.15fr; gap: 40px; align-items: center; }
+    .integration-panel p { color: #c2cdd6; margin-top: 15px; font-size: .9rem; }
+    .integration-image { background: white; border-radius: 15px; overflow: hidden; }
+    .integration-image img { width: 100%; }
+    .integration-tags { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 23px; }
+    .integration-tags span { border: 1px solid rgba(255,255,255,.22); color: #e8edf1; border-radius: 30px; padding: 7px 12px; font-size: .72rem; font-weight: 600; }
+
+    /* Beneficios */
+    .benefits-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+    .benefit { padding: 28px; border-radius: 16px; background: white; border: 1px solid var(--line); }
+    .benefit .number { color: var(--orange); font-size: .8rem; font-weight: 800; letter-spacing: .1em; }
+    .benefit h3 { margin: 13px 0 10px; }
+    .benefit p { color: var(--muted); font-size: .85rem; }
+
+    /* Planes */
+    .pricing-wrap { max-width: 940px; margin: 0 auto; background: white; padding: 20px; border-radius: 20px; box-shadow: var(--shadow); }
+    .pricing-wrap img { width: 100%; height: auto; border-radius: 12px; }
+    .pricing-note { text-align: center; color: var(--muted); font-size: .78rem; margin-top: 18px; }
+
+    /* CTA y footer */
+    .final-cta {
+      background: linear-gradient(115deg, var(--navy-deep), var(--navy));
+      color: white; text-align: center; padding: 86px 20px; position: relative; overflow: hidden;
+    }
+    .final-cta::before { content: ""; position: absolute; width: 330px; height: 330px; border: 1px solid rgba(239,101,0,.3); border-radius: 50%; left: -180px; top: -190px; box-shadow: 0 0 0 40px rgba(239,101,0,.04), 0 0 0 80px rgba(239,101,0,.025); }
+    .final-cta h2 { max-width: 760px; margin: 12px auto 18px; }
+    .final-cta p { color: #c4ced7; max-width: 620px; margin: 0 auto; }
+    .final-cta .btn-row { justify-content: center; }
+    footer { background: #09121b; color: #aab6c0; padding: 28px 0; font-size: .76rem; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .footer-brand { color: white; font-size: 1rem; font-weight: 800; }
+    .footer-brand span { color: var(--orange); }
+
+    .whatsapp-float {
+      position: fixed; z-index: 900; right: 23px; bottom: 23px; width: 58px; height: 58px;
+      display: grid; place-items: center; border-radius: 50%; background: var(--orange);
+      color: white; font-size: 1.5rem; box-shadow: 0 10px 28px rgba(0,0,0,.25);
+      transition: transform .2s ease, background .2s ease;
+    }
+    .whatsapp-float:hover { transform: translateY(-4px); background: var(--orange-bright); }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 2000; background: rgba(4,10,16,.92);
+      display: none; align-items: center; justify-content: center; padding: 30px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: min(1100px, 95vw); max-height: 88vh; object-fit: contain; }
+    .lightbox-close { position: absolute; top: 20px; right: 25px; color: white; background: none; border: 0; font-size: 2rem; cursor: pointer; }
+
+    /* Animación de entrada */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+    @media (max-width: 980px) {
+      .nav-links { gap: 15px; font-size: .75rem; }
+      .hero-grid { gap: 28px; }
+      .ecosystem-grid { grid-template-columns: repeat(2,1fr); }
+      .product-layout, .ai-grid, .mobility-grid { gap: 35px; }
+      .integration-panel { padding: 30px; }
+    }
+    @media (max-width: 760px) {
+      .section { padding: 76px 0; }
+      .nav { min-height: 68px; }
+      .menu-toggle { display: block; }
+      .nav-cta { display: none; }
+      .nav-links {
+        display: none; position: absolute; top: 68px; left: 0; right: 0;
+        padding: 20px 5%; background: var(--navy-deep); border-top: 1px solid rgba(255,255,255,.1);
+        flex-direction: column; align-items: stretch; gap: 0;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.07); }
+      .hero { padding: 66px 0 58px; }
+      .hero-grid, .product-layout, .ai-grid, .mobility-grid, .integration-panel { grid-template-columns: 1fr; }
+      .hero-grid { gap: 35px; }
+      .hero-visual { max-width: 560px; margin-inline: auto; }
+      .hero-chip { left: 0; bottom: 12px; }
+      .proof-grid { grid-template-columns: repeat(2,1fr); }
+      .proof-item { justify-content: flex-start; font-size: .74rem; }
+      .ecosystem-grid { gap: 12px; }
+      .feature-card { padding: 20px 17px; min-height: 190px; }
+      .product-layout { gap: 32px; }
+      .gallery-item:first-child img { max-height: 220px; }
+      .mobility-image { order: 2; }
+      .benefits-grid { grid-template-columns: 1fr; }
+      .integration-panel { padding: 25px; }
+      .footer-inner { flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 460px) {
+      .container { width: 91%; }
+      .brand { font-size: 1.15rem; }
+      .brand img { width: 37px; height: 37px; }
+      .hero h1 { font-size: 2.45rem; }
+      .hero-copy { font-size: .94rem; }
+      .btn-row .btn { width: 100%; }
+      .ecosystem-grid { grid-template-columns: 1fr 1fr; }
+      .feature-card { min-height: 205px; padding: 17px 14px; }
+      .feature-card h3 { font-size: 1rem; }
+      .feature-card p { font-size: .77rem; }
+      .device-list { gap: 7px; }
+      .device { padding: 13px 5px; }
+      .pricing-wrap { padding: 10px; }
+      .whatsapp-float { width: 52px; height: 52px; right: 16px; bottom: 16px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#inicio" aria-label="RestPilot, inicio">
+        <img src="img/logo.png" alt="Logotipo RestPilot">
+        <span>REST<span>PILOT</span></span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
+        <a href="#plataforma">Plataforma</a>
+        <a href="#sistema">El sistema</a>
+        <a href="#inteligencia">Inteligencia artificial</a>
+        <a href="#integraciones">Integraciones</a>
+        <a href="#planes">Planes</a>
+      </nav>
+
+      <a class="btn btn-primary nav-cta" href="https://wa.me/5215540033615?text=Hola%2C%20quiero%20conocer%20RestPilot" target="_blank" rel="noopener">Solicitar demo</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <span class="eyebrow">Operación inteligente para restaurantes</span>
+          <h1>El control total de tu restaurante, <span class="accent">en una sola plataforma.</span></h1>
+          <p class="hero-copy">
+            RestPilot integra ERP, punto de venta y CRM para conectar las áreas de tu negocio:
+            ventas, cocina, inventarios, finanzas, delivery y atención al cliente.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="https://wa.me/5215540033615?text=Hola%2C%20quiero%20solicitar%20una%20demostraci%C3%B3n%20de%20RestPilot" target="_blank" rel="noopener">Solicitar demostración <span aria-hidden="true">→</span></a>
+            <a class="btn btn-outline" href="#plataforma">Conocer la plataforma</a>
+          </div>
+          <p class="hero-note">Una solución integral para administrar, supervisar y hacer crecer tu restaurante.</p>
+        </div>
+        <div class="hero-visual reveal">
+          <img src="img/main.png" alt="Presentación de la plataforma RestPilot">
+          <div class="hero-chip"><strong>ERP + POS + CRM</strong>Una operación conectada</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="proof-strip">
+      <div class="container proof-grid">
+        <div class="proof-item"><b>01</b> Punto de venta</div>
+        <div class="proof-item"><b>02</b> Control operativo</div>
+        <div class="proof-item"><b>03</b> Integraciones</div>
+        <div class="proof-item"><b>04</b> Inteligencia artificial</div>
+      </div>
+    </div>
+
+    <section class="section section-light" id="plataforma">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <span class="eyebrow">Una plataforma integral</span>
+          <h2>Todo conectado. <span class="accent">Todo bajo control.</span></h2>
+          <p class="lead">Administra las principales áreas de tu restaurante desde un mismo entorno, con información centralizada y procesos conectados.</p>
+        </div>
+
+        <div class="ecosystem-grid">
+          <article class="feature-card reveal">
+            <div class="feature-icon">▣</div>
+            <h3>Punto de venta</h3>
+            <p>Gestiona ventas, mesas, tickets y pedidos desde una operación centralizada.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon">◒</div>
+            <h3>Finanzas e IA</h3>
+            <p>Consulta información del negocio y aprovecha herramientas de análisis y asistencia inteligente.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon">⌘</div>
+            <h3>Integración de plataformas</h3>
+            <p>Conecta distintos canales de venta y servicios dentro de tu flujo operativo.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon">🛒</div>
+            <h3>E-commerce</h3>
+            <p>Integra pedidos digitales y canales propios de venta.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon">★</div>
+            <h3>Google y reseñas</h3>
+            <p>Facilita el trabajo de seguimiento y comunicación con tus clientes.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon">▤</div>
+            <h3>Facturación electrónica</h3>
+            <p>Emite comprobantes fiscales desde los procesos de tu restaurante.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon">➜</div>
+            <h3>Reparto a domicilio</h3>
+            <p>Coordina pedidos propios y servicios de entrega integrados.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon">◷</div>
+            <h3>Reloj checador</h3>
+            <p>Registra asistencia y consulta información de horarios del personal.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon">▣</div>
+            <h3>Monitor de cocina (KDS)</h3>
+            <p>Visualiza las comandas en cocina y reduce la dependencia del papel.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon">◎</div>
+            <h3>IA en redes y WhatsApp</h3>
+            <p>Automatiza conversaciones y apoya la atención a clientes.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon">▦</div>
+            <h3>Inventarios</h3>
+            <p>Controla existencias y movimientos relacionados con la operación.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon">⚙</div>
+            <h3>Mantenimiento y servicios</h3>
+            <p>Organiza actividades de mantenimiento y seguimiento operativo.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="sistema">
+      <div class="container product-layout">
+        <div class="product-copy reveal">
+          <span class="eyebrow">Conoce RestPilot</span>
+          <h2>Diseñado para la operación <span class="accent">real de un restaurante.</span></h2>
+          <p class="lead">Desde el punto de venta hasta la cocina y los pedidos digitales, RestPilot reúne herramientas para coordinar el trabajo diario.</p>
+          <ul>
+            <li>Administración de mesas, tickets y pedidos.</li>
+            <li>Conexión entre venta, cocina e inventario.</li>
+            <li>Operación desde distintos dispositivos.</li>
+            <li>Información para supervisar y tomar decisiones.</li>
+          </ul>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="https://wa.me/5215540033615?text=Quiero%20conocer%20el%20sistema%20RestPilot" target="_blank" rel="noopener">Conocer el sistema</a>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="gallery-grid">
+            <button class="gallery-item" type="button" aria-label="Ampliar presentación de RestPilot">
+              <img src="img/triptico.png" alt="Presentación general de RestPilot" loading="lazy">
+            </button>
+            <button class="gallery-item" type="button" aria-label="Ampliar imagen de dispositivos">
+              <img src="img/dispositivos.png" alt="RestPilot en distintos dispositivos" loading="lazy">
+            </button>
+            <button class="gallery-item" type="button" aria-label="Ampliar imagen de integración">
+              <img src="img/integracion.png" alt="Integraciones de RestPilot" loading="lazy">
+            </button>
+            <button class="gallery-item" type="button" aria-label="Ampliar imagen de cocina">
+              <img src="img/kds.png" alt="Monitor de cocina KDS" loading="lazy">
+            </button>
+            <button class="gallery-item" type="button" aria-label="Ampliar imagen de capacidades">
+              <img src="img/circulos.jpg" alt="Capacidades de RestPilot" loading="lazy">
+            </button>
+          </div>
+          <p class="gallery-hint">Selecciona una imagen para ampliarla.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="inteligencia" style="background:#111e29;">
+      <div class="container ai-grid">
+        <div class="ai-image reveal">
+          <img src="img/ia.png" alt="Herramientas de inteligencia artificial de RestPilot" loading="lazy">
+        </div>
+        <div class="reveal">
+          <span class="eyebrow">Inteligencia artificial</span>
+          <h2>Más que administrar: <span class="accent">trabajar inteligentemente.</span></h2>
+          <p class="lead">Integra herramientas de IA en la operación y comunicación de tu restaurante para apoyar tareas y aprovechar mejor la información disponible.</p>
+          <div class="ai-points">
+            <div class="ai-point">
+              <div class="feature-icon">✦</div>
+              <div><h3>Atención asistida por IA</h3><p>Apoya la respuesta a consultas de clientes en canales digitales.</p></div>
+            </div>
+            <div class="ai-point">
+              <div class="feature-icon">▥</div>
+              <div><h3>Análisis de información</h3><p>Utiliza los datos del negocio como apoyo para identificar oportunidades.</p></div>
+            </div>
+            <div class="ai-point">
+              <div class="feature-icon">↗</div>
+              <div><h3>Automatización operativa</h3><p>Integra procesos y herramientas para reducir tareas repetitivas.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light" id="movilidad">
+      <div class="container mobility-grid">
+        <div class="reveal">
+          <span class="eyebrow">Acceso multidispositivo</span>
+          <h2>Tu restaurante. <span class="accent">Donde estés.</span></h2>
+          <p class="lead">Consulta y administra la operación desde los dispositivos compatibles con tu entorno de trabajo.</p>
+          <div class="device-list">
+            <div class="device"><b>▣</b><span>Computadora</span></div>
+            <div class="device"><b>▤</b><span>Tablet</span></div>
+            <div class="device"><b>▯</b><span>Smartphone</span></div>
+          </div>
+        </div>
+        <div class="mobility-image reveal">
+          <img src="img/dispositivos.png" alt="RestPilot en computadora, tablet y smartphone" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light" id="integraciones" style="padding-top:0;">
+      <div class="container">
+        <div class="integration-panel reveal">
+          <div>
+            <span class="eyebrow">Conectividad</span>
+            <h2>Tu operación conectada con <span class="accent">otras plataformas.</span></h2>
+            <p>Integra canales de venta, comunicación, facturación y servicios de entrega para centralizar procesos de tu restaurante.</p>
+            <div class="integration-tags">
+              <span>WhatsApp</span><span>Uber Eats</span><span>Rappi</span><span>DiDi Food</span>
+              <span>Wix</span><span>SAT</span><span>Power BI</span><span>Uber Direct</span><span>Lalamove</span>
+            </div>
+          </div>
+          <div class="integration-image">
+            <img src="img/integracion.png" alt="Plataformas integradas con RestPilot" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <span class="eyebrow">Beneficios para tu negocio</span>
+          <h2>Más visibilidad. <span class="accent">Mejor control.</span></h2>
+          <p class="lead">Herramientas para convertir la operación diaria en procesos más organizados y medibles.</p>
+        </div>
+        <div class="benefits-grid">
+          <article class="benefit reveal"><span class="number">01 / OPERACIÓN</span><h3>Reduce tareas duplicadas</h3><p>Conecta canales y procesos para que la información fluya de forma más ordenada.</p></article>
+          <article class="benefit reveal"><span class="number">02 / CONTROL</span><h3>Supervisa tu negocio</h3><p>Consulta información de ventas, inventarios, personal y operación.</p></article>
+          <article class="benefit reveal"><span class="number">03 / DECISIONES</span><h3>Decide con información</h3><p>Apóyate en reportes e indicadores para evaluar el desempeño del restaurante.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light" id="planes">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <span class="eyebrow">Planes comerciales</span>
+          <h2>Una solución para tu <span class="accent">forma de crecer.</span></h2>
+          <p class="lead">Conoce las modalidades de contratación y encuentra la opción que se adapte a tu operación.</p>
+        </div>
+        <div class="pricing-wrap reveal">
+          <img src="img/triptico_planes.png" alt="Planes y precios de RestPilot" loading="lazy">
+        </div>
+        <p class="pricing-note">Los precios, alcances y condiciones aplicables se confirman durante la cotización comercial.</p>
+      </div>
+    </section>
+
+    <section class="final-cta" id="contacto">
+      <div class="container reveal">
+        <span class="eyebrow">Da el siguiente paso</span>
+        <h2>Conoce lo que RestPilot puede hacer por <span class="accent">tu restaurante.</span></h2>
+        <p>Solicita una demostración y conoce las herramientas que pueden ayudarte a organizar y supervisar tu operación.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://wa.me/5215540033615?text=Hola%2C%20quiero%20una%20demostraci%C3%B3n%20de%20RestPilot" target="_blank" rel="noopener">Solicitar demostración por WhatsApp →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-brand">REST<span>PILOT</span></div>
+      <div>Operación inteligente para restaurantes.</div>
+      <div>© <span id="year"></span> RestPilot. Todos los derechos reservados.</div>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/5215540033615?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20RestPilot" target="_blank" rel="noopener" aria-label="Contactar a RestPilot por WhatsApp">✆</a>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar imagen">×</button>
+    <img src="" alt="" id="lightboxImage">
+  </div>
+
+  <script>
+    // Menú móvil
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Cerrar menú" : "Abrir menú");
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Abrir menú");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    // Animaciones al entrar en pantalla
+    const revealItems = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealItems.forEach(item => observer.observe(item));
+    } else {
+      revealItems.forEach(item => item.classList.add("visible"));
+    }
+
+    // Galería ampliable
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+    const lightboxClose = document.getElementById("lightboxClose");
+
+    document.querySelectorAll(".gallery-item").forEach(button => {
+      button.addEventListener("click", () => {
+        const image = button.querySelector("img");
+        lightboxImage.src = image.src;
+        lightboxImage.alt = image.alt;
+        lightbox.classList.add("open");
+        document.body.style.overflow = "hidden";
+        lightboxClose.focus();
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightboxImage.src = "";
+      document.body.style.overflow = "";
+    }
+
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", event => {
+      if (event.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && lightbox.classList.contains("open")) closeLightbox();
+    });
+
+    // Año automático
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
